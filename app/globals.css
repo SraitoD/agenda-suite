@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --pastel-50: #fdf2f8;
+    --pastel-100: #fce7f3;
+    --pastel-200: #fbcfe8;
+    --pastel-300: #f9a8d4;
+    --pastel-400: #f472b6;
+    --pastel-500: #ec4899;
+    --pastel-600: #db2777;
+    --pastel-700: #be185d;
+    --pastel-800: #9d174d;
+    --pastel-900: #831843;
+  }
+}
+
+body {
+  @apply bg-pastel-50;
+}

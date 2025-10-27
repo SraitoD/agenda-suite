@@ -1,0 +1,21 @@
+# Next.js
+.next/
+out/
+node_modules/
+.next/cache/
+
+# Environment
+.env*.local
+!.env.example
+
+# Testing
+coverage/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Docker
+*.log

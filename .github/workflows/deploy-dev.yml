@@ -1,0 +1,18 @@
+name: Deploy DEV
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, pi, dev]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd /opt/agenda-suite
+          git fetch origin main
+          git reset --hard origin/main
+          docker-compose -f docker-compose.prod.yml pull
+          docker-compose -f docker-compose.prod.yml up -d --build
+          docker system prune -f

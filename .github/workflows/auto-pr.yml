@@ -1,0 +1,19 @@
+name: Auto PR
+
+on:
+  push:
+    branches: [ "feature/**" ]
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: peter-evans/create-pull-request@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: auto-pr from feature branch"
+          title: "[Auto PR] ${{ github.ref_name }}"
+          body: "Automated PR from feature branch"
+          branch: "auto-pr/${{ github.ref_name }}"
+          base: "main"

@@ -1,0 +1,25 @@
+name: Deploy PROD
+
+on:
+  push:
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+env:
+  ENVIRONMENT: production
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, pi, prod]
+    environment:
+      name: production
+      url: https://agenda.votredomaine.com
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd /opt/agenda-suite
+          git fetch origin ${GITHUB_REF#refs/tags/}
+          git checkout ${GITHUB_REF#refs/tags/}
+          docker-compose -f docker-compose.prod.yml pull
+          docker-compose -f docker-compose.prod.yml up -d --build
+          docker system prune -f
